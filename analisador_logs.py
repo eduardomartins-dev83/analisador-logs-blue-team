@@ -10,9 +10,12 @@ O que este programa faz:
 """
 
 from collections import Counter
+from datetime import datetime
+
 
 ARQUIVO_LOG = "logs_acesso_exemplo.txt"
 LIMITE_FALHAS = 3          # falhas seguidas que geram alerta
+JANELA_SEGUNDOS = 60       # janela de tempo do ataque rapido
 HORA_INICIO = 7            # inicio do horario comercial
 HORA_FIM = 19              # fim do horario comercial
 
@@ -43,6 +46,7 @@ def analisar(registros):
     acessos_fora_horario = []
     sucessos_suspeitos = []
     falhas_seguidas = Counter()
+    horarios_falhas_por_ip = {}
 
     for r in registros:
         hora = int(r["hora"].split(":")[0])
@@ -50,6 +54,8 @@ def analisar(registros):
             falhas_por_ip[r["ip"]] += 1
             falhas_por_usuario[r["usuario"]] += 1
             falhas_seguidas[r["usuario"]] += 1
+            momento = datetime.strptime(r["data"] + " " + r["hora"], "%Y-%m-%d %H:%M:%S")
+            horarios_falhas_por_ip.setdefault(r["ip"], []).append(momento)
         if r["status"] == "SUCESSO":
             if falhas_seguidas[r["usuario"]] >= LIMITE_FALHAS:
                 sucessos_suspeitos.append(r)
@@ -69,7 +75,11 @@ def analisar(registros):
     alertou = False
     for ip, qtd in falhas_por_ip.most_common():
         if qtd >= LIMITE_FALHAS:
-            linhas.append(f"  [ALERTA] IP {ip}: {qtd} falhas de login")
+            horarios = horarios_falhas_por_ip[ip]
+            duracao = (horarios[-1] - horarios[0]).total_seconds()
+            linhas.append(f"  [ALERTA] IP {ip}: {qtd} falhas de login em {duracao:.0f} segundos")
+            if duracao <= JANELA_SEGUNDOS:
+                linhas.append("           -> FORCA BRUTA RAPIDA: muitas tentativas em pouco tempo")
             alertou = True
     if not alertou:
         linhas.append("  Nenhum alerta.")
@@ -97,8 +107,8 @@ def analisar(registros):
     else:
         linhas.append("  Nenhum acesso fora do horario.")
 
-        relatorio = "\n".join(linhas)
-    print(relatorio)
+    relatorio = "\n".join(linhas)
+    print  (relatorio)
     with open("relatorio.txt", "w", encoding="utf-8") as arquivo:
         arquivo.write(relatorio)
     print()
