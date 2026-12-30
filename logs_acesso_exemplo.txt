@@ -1,0 +1,15 @@
+2026-12-18 08:01:12 usuario=eduardo ip=192.168.0.15 status=SUCESSO
+2026-12-18 08:03:45 usuario=maria ip=192.168.0.22 status=SUCESSO
+2026-12-18 08:10:02 usuario=admin ip=45.155.204.10 status=FALHA
+2026-12-18 08:10:20 usuario=admin ip=45.155.204.10 status=FALHA
+2026-12-18 08:10:41 usuario=admin ip=45.155.204.10 status=FALHA
+2026-12-18 08:11:05 usuario=admin ip=45.155.204.10 status=FALHA
+2026-12-18 08:11:30 usuario=admin ip=45.155.204.10 status=FALHA
+2026-12-18 09:15:00 usuario=eduardo ip=192.168.0.15 status=SUCESSO
+2026-12-18 09:20:33 usuario=joao ip=192.168.0.30 status=FALHA
+2026-12-18 09:21:10 usuario=joao ip=192.168.0.30 status=SUCESSO
+2026-12-18 22:47:19 usuario=maria ip=187.44.12.9 status=SUCESSO
+2026-12-18 23:05:51 usuario=root ip=103.88.90.4 status=FALHA
+2026-12-18 23:06:12 usuario=root ip=103.88.90.4 status=FALHA
+2026-12-18 23:06:40 usuario=root ip=103.88.90.4 status=FALHA
+2026-12-18 10:15:00 usuario=admin ip=45.155.204.10 status=SUCESSO
